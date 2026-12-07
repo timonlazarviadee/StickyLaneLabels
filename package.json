@@ -21,6 +21,7 @@
     "all": "npm run lint && npm test && npm run build",
     "build": "rollup --config rollup.config.cjs",
     "lint": "eslint src test",
+    "prepack": "npm run build",
     "test": "karma start karma.config.cjs"
   },
   "peerDependencies": {

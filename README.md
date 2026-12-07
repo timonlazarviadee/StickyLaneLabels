@@ -32,6 +32,35 @@ await modeler.importXML(xml);
 The module is opt-in and does not change bpmn-js behavior unless added to
 `additionalModules`. The stylesheet must be included by the consuming application.
 
+## Use without an npm dependency
+
+Build the browser bundle with `npm run build`, then copy
+`dist/sticky-lane-labels.js` and `styles.css` into your application (or serve
+them from a static URL). Load them alongside the bpmn-js browser bundle:
+
+```html
+<link rel="stylesheet" href="/vendor/styles.css">
+<script src="/vendor/bpmn-js.development.js"></script>
+<script src="/vendor/sticky-lane-labels.js"></script>
+```
+
+Register the exposed module as usual:
+
+```javascript
+const modeler = new BpmnJS({
+  container: '#canvas',
+  additionalModules: [
+    window.StickyLaneLabelsModule
+  ]
+});
+
+await modeler.importXML(xml);
+```
+
+This option does not require adding `bpmn-js-sticky-lane-labels` to the
+consuming application's `package.json`. The bundle includes this module's
+runtime dependencies; the application still supplies bpmn-js.
+
 ## Development
 
 ```sh
